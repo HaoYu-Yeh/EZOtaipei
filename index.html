@@ -38,21 +38,28 @@
 <body>
 
     <div class="swiper">
-        <div class="swiper-wrapper" id="menu-container">
-            </div>
-        <div class="page-number"><span id="current">1</span> / 14</div>
+        <div class="swiper-wrapper" id="menu-container"></div>
+        <!-- 這裡改成 12 -->
+        <div class="page-number"><span id="current">1</span> / 12</div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         const container = document.getElementById('menu-container');
-        const totalPages = 14;
+        const totalPages = 12;
 
-        // 自動產生 18 頁菜單
+        // 列出副檔名為 jpg 的頁碼
+        const jpgPages = [1, 2, 3, 4, 5, 6, 9];
+
+        // 自動產生 12 頁菜單
         for (let i = 1; i <= totalPages; i++) {
             const slide = document.createElement('div');
             slide.className = 'swiper-slide';
-            slide.innerHTML = `<img src="${i}.png" alt="Menu Page ${i}">`;
+            
+            // 如果頁碼在 jpgPages 清單裡就用 jpg，否則用 png
+            const ext = jpgPages.includes(i) ? 'jpg' : 'png';
+            
+            slide.innerHTML = `<img src="${i}.${ext}" alt="Menu Page ${i}">`;
             container.appendChild(slide);
         }
 
